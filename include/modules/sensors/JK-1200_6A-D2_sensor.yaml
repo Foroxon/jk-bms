@@ -374,8 +374,8 @@
   modbus_controller_id: ${modbus_contr_id}
   name: "${name} AlarmBitmask"
   icon: mdi:alert-circle-outline
-  address: 0x128A
-  offset: 0x0016
+  address: 0x12A0
+  offset: 0x0000
   register_type: holding
   value_type: U_DWORD
 
@@ -386,8 +386,8 @@
   name: "${name} Balancing current"   # BalanCurrent
   icon: mdi:current-dc
   # address: 0x12A4
-  address: 0x128A
-  offset: 0x001A
+  address: 0x12A0
+  offset: 0x0004
   register_type: holding
   value_type: S_WORD
   unit_of_measurement: "A"
@@ -407,8 +407,8 @@
   name: "${name} Balancing state"     # BalanSta
   icon: mdi:scale-balance
   # address: 0x12A6
-  address: 0x128A
-  offset: 0x001C
+  address: 0x12A0
+  offset: 0x0006
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: ""
@@ -424,8 +424,8 @@
   name: "${name} State of Charge"    # SOCStateOfcharge
   icon: mdi:battery-70
   # address: 0x12A6
-  address: 0x128A
-  offset: 0x001C
+  address: 0x12A0
+  offset: 0x0006
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "%"
@@ -444,8 +444,8 @@
   name: "${name} Remaining capacity"     # SOCCapRemain
   icon: mdi:battery-charging
   # address: 0x12A8
-  address: 0x128A
-  offset: 0x001E
+  address: 0x12A0
+  offset: 0x0008
   register_type: holding
   value_type: S_DWORD
   unit_of_measurement: "Ah"
@@ -462,8 +462,8 @@
   name: "${name} Actual battery capacity"     # SOCFullChargeCap
   icon: mdi:battery-charging
   # address: 0x12AC
-  address: 0x128A
-  offset: 0x0022
+  address: 0x12A0
+  offset: 0x000C
   register_type: holding
   value_type: U_DWORD
   unit_of_measurement: "Ah"
@@ -480,8 +480,8 @@
   name: "${name} Number of cycles"        # SOCCycleCount
   icon: mdi:counter
   # address: 0x12B0
-  address: 0x128A
-  offset: 0x0026
+  address: 0x12A0
+  offset: 0x0010
   register_type: holding
   value_type: U_DWORD
   state_class: measurement
@@ -494,8 +494,8 @@
   name: "${name} Total cycle capacity"     # SOCCycleCap
   icon: mdi:battery-charging
   # address: 0x12B4
-  address: 0x128A
-  offset: 0x002A
+  address: 0x12A0
+  offset: 0x0014
   register_type: holding
   value_type: U_DWORD
   unit_of_measurement: "Ah"
@@ -514,8 +514,8 @@
   name: "${name} SOH estimate"        # SOCSOH
   icon: mdi:battery-heart-variant
   # address: 0x12B8
-  address: 0x128A
-  offset: 0x002E
+  address: 0x12A0
+  offset: 0x0018
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "%"
@@ -530,8 +530,8 @@
   name: "${name} Pre-charge status"    # Precharge   1: open; 0: close
   icon: mdi:battery-charging-outline
   # address: 0x12B8
-  address: 0x128A
-  offset: 0x002E
+  address: 0x12A0
+  offset: 0x0018
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: ""
@@ -549,8 +549,8 @@
   name: "${name} User layer alarm"     # UserAlarm
   icon: mdi:alert-circle-outline
   # address: 0x12BA
-  address: 0x128A
-  offset: 0x0030
+  address: 0x12A0
+  offset: 0x001A
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: ""
@@ -562,8 +562,8 @@
   name: "${name} total runtime in seconds"
   icon: mdi:clock-outline
   # address: 0x12BC
-  address: 0x128A
-  offset: 0x0032
+  address: 0x12A0
+  offset: 0x001C
   register_type: holding
   value_type: U_DWORD
 # device_class: timestamp
@@ -581,8 +581,8 @@
   name: "${name} Charge status"     # Charge
   icon: mdi:battery-charging-wireless
   # address: 0x12C0
-  address: 0x128A
-  offset: 0x0036
+  address: 0x12A0
+  offset: 0x0020
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: ""
@@ -597,8 +597,8 @@
   name: "${name} Discharge status"    # Discharge
   icon: mdi:battery-minus
   # address: 0x12C0
-  address: 0x128A
-  offset: 0x0036
+  address: 0x12A0
+  offset: 0x0020
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: ""
@@ -616,8 +616,8 @@
   name: "${name} User layer alarm 2"     # UserAlarm
   icon: mdi:alert-circle-outline
   # address: 0x12C2
-  address: 0x128A
-  offset: 0x0038
+  address: 0x12A0
+  offset: 0x0022
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: ""
@@ -630,8 +630,8 @@
   name: "${name} Discharge overcurrent protection release time"     # TimeDcOCPR
   icon: mdi:clock-outline
   # address: 0x12C4
-  address: 0x128A
-  offset: 0x003A
+  address: 0x12A0
+  offset: 0x0024
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "s"
@@ -644,8 +644,8 @@
   name: "${name} Discharge short circuit protection release time"     # TimeDcSCPR
   icon: mdi:clock-outline
   # address: 0x12C6
-  address: 0x128A
-  offset: 0x003C
+  address: 0x12A0
+  offset: 0x0026
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "s"
@@ -658,8 +658,8 @@
   name: "${name} Charging overcurrent protection release time"     # TimeCOCPR
   icon: mdi:clock-outline
   # address: 0x12C8
-  address: 0x128A
-  offset: 0x003E
+  address: 0x12A0
+  offset: 0x0028
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "s"
@@ -672,8 +672,8 @@
   name: "${name} Charging short circuit protection release time"     # TimeCSCPR
   icon: mdi:clock-outline
   # address: 0x12CA
-  address: 0x128A
-  offset: 0x0040
+  address: 0x12A0
+  offset: 0x002A
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "s"
@@ -686,8 +686,8 @@
   name: "${name} Single undervoltage protection release time"     # TimeUVPR
   icon: mdi:clock-outline
   # address: 0x12CC
-  address: 0x128A
-  offset: 0x0042
+  address: 0x12A0
+  offset: 0x002C
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "s"
@@ -700,8 +700,8 @@
   name: "${name} Single overvoltage protection release time"     # TimeOVPR
   icon: mdi:clock-outline
   # address: 0x12CE
-  address: 0x128A
-  offset: 0x0044
+  address: 0x12A0
+  offset: 0x002E
   register_type: holding
   value_type: U_WORD
   unit_of_measurement: "s"
@@ -720,8 +720,8 @@
   modbus_controller_id: ${modbus_contr_id}
   name: "${name} AbsentBitmask"
   icon: mdi:information-outline
-  address: 0x128A
-  offset: 0x0046
+  address: 0x12A0
+  offset: 0x0030
   register_type: holding
   value_type: U_WORD
   bitmask: 0xFF00

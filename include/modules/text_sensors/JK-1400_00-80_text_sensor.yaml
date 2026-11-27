@@ -46,7 +46,15 @@
   # unit_of_measurement: "s"
   # accuracy_decimals: 0
   id: reg_0x1400_bulk_data
-  response_size: 0x90
+  response_size: 0x48
+
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  address: 0x1448
+  register_type: holding
+  raw_encode: HEXBYTES
+  id: reg_0x1448_bulk_data
+  response_size: 0x48       # second half of the old 0x90 block: ESPHome 2026.11 drops responses longer than the UART rx_full_threshold (114 bytes)
 
 - platform: modbus_controller
   modbus_controller_id: ${modbus_contr_id}
@@ -140,8 +148,8 @@
   name: "${name} First On Date"
   icon: mdi:calendar-star
   # address: 0x1448
-  address: 0x1400
-  offset: 0x0048
+  address: 0x1448
+  offset: 0x0000
   register_type: holding
   raw_encode: NONE
   response_size: 8
@@ -151,8 +159,8 @@
   name: "${name} Serial No"
   icon: mdi:barcode
   # address: 0x1450
-  address: 0x1400
-  offset: 0x0050
+  address: 0x1448
+  offset: 0x0008
   register_type: holding
   raw_encode: NONE
   response_size: 16
@@ -162,8 +170,8 @@
   name: "${name} User Private Data"
   icon: mdi:folder-key
   # address: 0x1460
-  address: 0x1400
-  offset: 0x0060
+  address: 0x1448
+  offset: 0x0018
   register_type: holding
   raw_encode: NONE
   response_size: 16
@@ -173,8 +181,8 @@
   name: "${name} Password"
   icon: mdi:lock
   # address: 0x1470
-  address: 0x1400
-  offset: 0x0070
+  address: 0x1448
+  offset: 0x0028
   register_type: holding
   raw_encode: NONE
   response_size: 16
@@ -184,8 +192,8 @@
   name: "${name} User Data 2"
   icon: mdi:database
   # address: 0x1480
-  address: 0x1400
-  offset: 0x0080
+  address: 0x1448
+  offset: 0x0038
   register_type: holding
   raw_encode: NONE
   response_size: 16

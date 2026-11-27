@@ -16,7 +16,15 @@
   register_type: holding
   raw_encode: HEXBYTES
   id: reg_0x128A_bulk_data
-  response_size: 0x48       # 0x24 registers
+  response_size: 0x16       # 11 registers (offsets 0x00..0x15); block split at 0x12A0 so every response stays short
+
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  address: 0x12A0
+  register_type: holding
+  raw_encode: HEXBYTES
+  id: reg_0x12A0_bulk_data
+  response_size: 0x32       # 25 registers (0x12A0..0x12D1)
 
 - platform: modbus_controller
   modbus_controller_id: ${modbus_contr_id}
