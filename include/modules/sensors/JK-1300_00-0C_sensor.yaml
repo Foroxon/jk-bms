@@ -10,7 +10,6 @@
   offset: 0x0000
   register_type: holding
   value_type: U_DWORD
-  response_size: 0x1C
 # device_class: timestamp
   state_class: measurement
   unit_of_measurement: "s"

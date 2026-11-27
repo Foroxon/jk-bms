@@ -1,0 +1,35 @@
+# ESPHome 2026.10+ derives a polling range's width from value_type only, so the old per-sensor
+# "register_count" is gone. JK registers are addressed in bytes and every sensor of a block shares
+# the block's start address with a byte `offset:`. These hidden RAW sensors restore the block width
+# (response_size = bytes read = 2 x old register_count) so ESPHome reads the whole block in one request.
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  address: 0x1200
+  register_type: holding
+  raw_encode: HEXBYTES
+  id: reg_0x1200_bulk_data
+  response_size: 0x6A       # 0x35 registers: 16 cell voltages + 16 wire resistances (offset 0x00..0x69)
+
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  address: 0x128A
+  register_type: holding
+  raw_encode: HEXBYTES
+  id: reg_0x128A_bulk_data
+  response_size: 0x48       # 0x24 registers
+
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  address: 0x12D4
+  register_type: holding
+  raw_encode: HEXBYTES
+  id: reg_0x12D4_bulk_data
+  response_size: 0x48       # 0x24 registers
+
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  address: 0x1300
+  register_type: holding
+  raw_encode: HEXBYTES
+  id: reg_0x1300_bulk_data
+  response_size: 0x1C       # 0x0E registers

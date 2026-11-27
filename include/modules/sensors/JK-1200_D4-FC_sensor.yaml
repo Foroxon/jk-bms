@@ -15,7 +15,6 @@
   # response_size: 0x74
   # register_count: 0x2C  # read up to PCLModuleSta 0x010C
   # response_size: 0x58
-  response_size: 0x48
   unit_of_measurement: "s"
   state_class: measurement
 
