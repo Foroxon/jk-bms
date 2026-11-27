@@ -27,7 +27,7 @@ api:
 
 ota:
   - platform: esphome
-    password: "<your_ota_password>"
+    encryption:  # reuses the api encryption key (ESPHome 2026.10+ recommends this over a password)
 
 wifi:
   ssid: !secret wifi_ssid
