@@ -557,8 +557,9 @@ uart:
   rx_buffer_size: 1024
   debug:
 #    direction: BOTH
-#    dummy_receiver: false
-    dummy_receiver: true
+    # Must be false: with true, UARTDummyReceiver reads and DISCARDS up to 50 bytes per loop from the
+    # same UART the modbus hub reads, which truncates JK responses (ESPHome 2026.10+ then drops them).
+    dummy_receiver: false
 #    after:
 #      delimiter: "\n"
 #    sequence:
