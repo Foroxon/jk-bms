@@ -567,6 +567,8 @@ uart:
 modbus:
   id: modbus1
   uart_id: mod_uart
+  # ESPHome 2026.10+: command spacing is set here, not via modbus_controller command_throttle
+  turnaround_time: 75ms
 
 modbus_controller:
   - id: ${modbus_contr_id}
@@ -581,10 +583,12 @@ modbus_controller:
     # On UART1 any address can be used (0x00 to 0x0F)
     #
     address: ${modbus_contr_addr}
+    # ESPHome 2026.10+ rejects address 0x00 (Modbus broadcast) unless this is set;
+    # the JK master (address 0x00) answers reads on it.
+    allow_broadcast_read: true
     modbus_id: modbus1
     setup_priority: -10
     update_interval: 10s
-    command_throttle: 75ms
 ```
 </details>
 Entities can be easy included / excluded using construction:
