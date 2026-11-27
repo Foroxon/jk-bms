@@ -1,0 +1,12 @@
+- platform: template
+  name: "${name} Charge stage text"
+  icon: mdi:battery-charging-medium
+  update_interval: 5s
+  lambda: |-
+    if (!id(ChargeStage).has_state() || isnan(id(ChargeStage).state)) return {};
+    switch ((int) id(ChargeStage).state) {
+      case 0: return std::string("Bulk");
+      case 1: return std::string("Absorption");
+      case 2: return std::string("Float");
+      default: return std::string("Unknown");
+    }
