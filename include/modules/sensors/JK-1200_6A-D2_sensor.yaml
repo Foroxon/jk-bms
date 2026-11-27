@@ -448,7 +448,7 @@
   address: 0x128A
   offset: 0x001E
   register_type: holding
-  value_type: U_DWORD
+  value_type: S_DWORD
   unit_of_measurement: "Ah"
   device_class: energy_storage
   state_class: measurement

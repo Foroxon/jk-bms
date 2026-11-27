@@ -1,0 +1,35 @@
+# 0x1510  272  UINT8   RW  Re-Bulk SOC (JK web UI, range 0..50)   ReBulkSoc
+#         0x1511  273  UINT8   RW  UART4 protocol number                  UART4MPRTOLNbr
+# Not in the official Modbus document; offset/type/range taken from the JK WiFi module web UI (00_general.js).
+# Both bytes share one 16-bit register, so a write must carry the neighbour byte too (same pattern as 0x14E4).
+- platform: modbus_controller
+  modbus_controller_id: ${modbus_contr_id}
+  # name: "${name} Re-Bulk SOC / UART4 protocol number"
+  id: ReBulkSoc_UART4MPRTOLNbr
+  address: 0x1510
+  register_type: holding
+  value_type: U_WORD
+  use_write_multiple: true
+
+- platform: template
+  name: "${name} Re-Bulk SOC"   # ReBulkSoc
+  icon: mdi:battery-sync-outline
+  unit_of_measurement: "%"
+  min_value: 0
+  max_value: 50
+  step: 1
+  mode: box
+  update_interval: 5s
+  lambda: |-
+    return (id(ReBulkSocS).state);
+  set_action:
+    # never write while the neighbour byte (UART4 protocol number) is unknown, it would be overwritten with 0
+    - if:
+        condition:
+          lambda: 'return !isnan(id(UART4MPRTOLNbrS).state);'
+        then:
+          - number.set:
+              id: ReBulkSoc_UART4MPRTOLNbr
+              value: !lambda |-
+                uint16_t b = id(UART4MPRTOLNbrS).state;
+                return ((x * 0x0100) + b);

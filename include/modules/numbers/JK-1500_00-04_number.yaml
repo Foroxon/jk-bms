@@ -37,7 +37,7 @@
   # address: 0x1500
   # offset: 0x0000
   register_type: holding
-  value_type: U_DWORD
+  value_type: S_DWORD
   use_write_multiple: true
   unit_of_measurement: "s"
 
