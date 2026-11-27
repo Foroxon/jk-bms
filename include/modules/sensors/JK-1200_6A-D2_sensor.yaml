@@ -232,7 +232,6 @@
   icon: mdi:thermometer
   address: 0x128A
   offset: 0x0000
-  register_count: 0x24
   response_size: 0x48
   register_type: holding
   value_type: S_WORD

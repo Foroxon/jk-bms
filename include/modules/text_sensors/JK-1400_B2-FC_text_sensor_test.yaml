@@ -35,7 +35,6 @@
   # offset: 0x0000
   # register_count: 0x0A   
   # response_size: 0x14
-  register_count: 0x08   
   response_size: 0x10
   # bitmask: 0xFF00
   register_type: holding

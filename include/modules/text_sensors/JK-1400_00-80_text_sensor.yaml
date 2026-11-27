@@ -47,7 +47,6 @@
   # unit_of_measurement: "s"
   # accuracy_decimals: 0
   id: reg_0x1400_bulk_data
-  register_count: 0x48
   response_size: 0x90
 
 - platform: modbus_controller
@@ -59,7 +58,6 @@
   offset: 0x0000
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
   # register_count: 0x90
   # response_size: 0x0120
@@ -76,7 +74,6 @@
   offset: 0x0010
   register_type: holding
   raw_encode: NONE
-  register_count: 4
   response_size: 8
 
 - platform: modbus_controller
@@ -89,7 +86,6 @@
   offset: 0x0018
   register_type: holding
   raw_encode: NONE
-  register_count: 4
   response_size: 8
 
 #         0x0020  32  UINT32  4   R   Accumulated running time                            ODDRunTime S
@@ -130,7 +126,6 @@
   offset: 0x0028
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
   id: BLE_name
 
@@ -144,7 +139,6 @@
   offset: 0x0038
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
 
 - platform: modbus_controller
@@ -157,7 +151,6 @@
   offset: 0x0048
   register_type: holding
   raw_encode: NONE
-  register_count: 4
   response_size: 8
 
 - platform: modbus_controller
@@ -170,7 +163,6 @@
   offset: 0x0050
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
 
 - platform: modbus_controller
@@ -183,7 +175,6 @@
   offset: 0x0060
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
 
 - platform: modbus_controller
@@ -196,7 +187,6 @@
   offset: 0x0070
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
 
 - platform: modbus_controller
@@ -209,6 +199,5 @@
   offset: 0x0080
   register_type: holding
   raw_encode: NONE
-  register_count: 8
   response_size: 16
   
